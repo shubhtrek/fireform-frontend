@@ -407,9 +407,12 @@ app.whenReady().then(async () => {
       app.dock.setIcon(dockIconPath)
     }
   }
-  const llamaServer = await startLocalInference()
-  startBackend(llamaServer)
+  // Open the window first so the loading screen shows while the AI model loads
   createWindow()
+  const llamaServer = await startLocalInference()
+  // The app may have been closed while the model was loading
+  if (quitting) return
+  startBackend(llamaServer)
 })
 
 app.on('before-quit', () => {
